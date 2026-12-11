@@ -13,29 +13,29 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Quy ước nhánh và commit** (theo CONTRIBUTING hoặc quy ước riêng)
 
-[ĐIỀN M2: quy ước nhánh và commit]
+Theo CONTRIBUTING.md: nhóm 1–2 người có thể commit trực tiếp lên main; nhóm từ 3 người tạo nhánh theo issue, mở PR và nhờ thành viên khác review. Sĩ số thực tế cần nhóm xác nhận.
 
 **Môi trường** (phiên bản Python, tệp khoá phiên bản)
 
-[ĐIỀN M2: môi trường]
+Repo yêu cầu Python 3.12 trở lên và khóa phiên bản trong requirements.txt. Bài PDF mô tả phân tích bằng R (glm, polr, gói brant) nhưng không nêu phiên bản R/gói hay cung cấp mã; nhóm phải xác nhận sẽ tái tạo bằng R hay chuyển sang pipeline của repo và ghi phiên bản thực tế.
 
 **Từ điển dữ liệu** (vị trí và người cập nhật; xem data/data_dictionary.csv)
 
-[ĐIỀN M2: từ điển dữ liệu]
+Tệp dự kiến là data/data_dictionary.csv; cập nhật sau khi có dữ liệu gốc để dùng đúng tên cột, kiểu, đơn vị và miền giá trị. Hiện chưa có tệp dữ liệu để lập hoặc kiểm tra từ điển.
 
 ## Thực thi
 
 **Trình tự chạy** (lệnh và notebook theo thứ tự)
 
-[ĐIỀN M2: trình tự chạy]
+Quy trình của repo: python run.py setup → python run.py data → python run.py analysis → python run.py check M2. Chưa xác nhận các lệnh data/analysis tái tạo được phân tích trong PDF; hiện không có dữ liệu hoặc mã gốc trong repo.
 
 **Hạt giống ngẫu nhiên** (mặc định 42)
 
-[ĐIỀN M2: hạt giống ngẫu nhiên]
+[ĐIỀN M2: PDF không nêu seed; kiểm tra mã phân tích gốc và ghi seed thực tế nếu có]
 
 **Kết quả chạy lại trên máy sạch** (ai chạy, ngày, kết quả, khác biệt)
 
-[ĐIỀN M3: kết quả chạy lại trên máy sạch]
+[ĐIỀN M3: chưa có lần chạy lại trên máy sạch; ghi người chạy, ngày, log và khác biệt sau khi có dữ liệu/mã]
 
 ## Tiêu chí đạt
 

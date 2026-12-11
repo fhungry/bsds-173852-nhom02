@@ -13,25 +13,25 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Chiến lược tìm kiếm** (từ khoá, toán tử Boolean, cơ sở dữ liệu, ngày tìm)
 
-[ĐIỀN M2: chiến lược tìm kiếm]
+Bài PDF không ghi cơ sở dữ liệu, từ khóa, ngày tìm, tiêu chí chọn/loại hay quy trình sàng lọc. Nhóm cần tự tìm kiếm và ghi lại các thông tin này; không thể suy ra từ danh mục tham khảo.
 
 **Công cụ AI đã dùng** (công cụ, mục đích; ghi vào prompts/)
 
-[ĐIỀN M2: công cụ ai đã dùng]
+GitHub Copilot (Auto) được dùng ngày 2026-12-11 để tóm tắt PDF và soạn nháp tài liệu repo; chi tiết đã ghi trong prompts/PROMPT_LOG.md. Không dùng AI để xác minh bài báo hoặc DOI.
 
 **Cách kiểm chứng trích dẫn** (đối chiếu thủ công tác giả, năm, DOI, số liệu gốc)
 
-[ĐIỀN M2: cách kiểm chứng trích dẫn]
+Chưa mở và đối chiếu các nguồn gốc/DOI được trích trong PDF. Nhóm cần xác minh tác giả, năm, DOI, thiết kế và số liệu trực tiếp trên từng nguồn trước khi nộp.
 
 ## Bằng chứng
 
 **Ma trận bằng chứng** (bảng: Tác giả/Năm, Thiết kế, Cỡ mẫu, Phương pháp, Kết quả chính, Hạn chế, DOI)
 
-[ĐIỀN M2: ma trận bằng chứng]
+Bài PDF có danh sách tài liệu tham khảo, nhưng không kèm chiến lược tìm kiếm, bảng trích xuất bằng chứng, hoặc xác nhận đã đọc từng bài gốc. Chưa đủ căn cứ để lập ma trận đáng tin cậy; nhóm cần mở và xác minh từng nguồn, đặc biệt tài liệu dữ liệu [8] trong PDF.
 
 **Khoảng trống** (điều y văn chưa trả lời)
 
-[ĐIỀN M2: khoảng trống]
+Bài PDF nêu rằng các nghiên cứu trước dùng dữ liệu và phương pháp khác nhau, rồi phân tích một bộ dữ liệu cụ thể. Đây là khoảng trống do bài PDF mô tả, chưa phải kết luận từ tổng quan có tìm kiếm hệ thống; nhóm cần kiểm chứng bằng chiến lược tìm kiếm và đọc nguồn gốc.
 
 ## Tiêu chí đạt
 

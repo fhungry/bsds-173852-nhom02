@@ -1,23 +1,21 @@
-# [ĐIỀN M2: tên dự án]
+# Phân tích các yếu tố sinh lý liên quan đến rủi ro thai kỳ
 
-Mẫu dự án học phần **Thống kê Y sinh và Khoa học Dữ liệu (BSDS)**.
+**Bản nháp được tổng hợp từ bài PDF nhóm cung cấp.** Nguồn dữ liệu, quyền sử dụng, thư mục tham khảo và mã phân tích chưa được xác minh độc lập.
 
 > ### Mới bắt đầu? Đọc [QUICKSTART.md](QUICKSTART.md)
 > Việc theo từng mốc: [M1](docs/milestones/M1.md) · [M2](docs/milestones/M2.md) · [M3](docs/milestones/M3.md) · [M4](docs/milestones/M4.md) | [Lỗi thường gặp](docs/FAQ.md) | [Dự án ví dụ](https://github.com/fossbk-spec/bsds-project-template/tree/example)
->
-> Tạo repo nhóm bằng **Use this template**, đặt tên `bsds-<mã lớp>-nhom<hai chữ số>`, chọn **Private**, mời bạn cùng nhóm và giảng viên (`fossbk-spec`). Đến hạn, giảng viên lấy phiên bản trên `main`. **Không đưa dữ liệu bệnh nhân, thông tin cá nhân, dữ liệu có thoả thuận truy cập hoặc khoá bí mật lên GitHub.**
-> Sau khi tạo repo nhóm, xoá khối này và thay tiêu đề.
 
 ## 1. Mục tiêu dự án
-[ĐIỀN M2: bài toán y sinh và câu hỏi nghiên cứu chính]
+
+Mô tả mối liên hệ giữa tám chỉ số sinh lý của sản phụ và nhãn rủi ro thai kỳ (thấp, trung bình, cao) bằng hồi quy logistic. Đây là phân tích liên hệ trên dữ liệu thứ cấp, không chứng minh quan hệ nhân quả và không phải công cụ chẩn đoán lâm sàng.
 
 ## 2. Mô tả dữ liệu
-[ĐIỀN M2: nguồn gốc, cỡ mẫu, biến chính, giấy phép]
+
+Bài PDF báo cáo 6.058 hồ sơ sản phụ từ hệ thống IoT tại 9 cơ sở y tế ở khu vực đô thị/bán đô thị của Bangladesh; ba lớp có 1.999 hồ sơ rủi ro thấp, 2.043 trung bình và 2.016 cao. Tám biến được nêu là tuổi, nhiệt độ cơ thể, nhịp tim, huyết áp tâm thu, huyết áp tâm trương, BMI, HbA1c và glucose máu lúc đói. Bản dữ liệu, URL nguồn, thời gian thu thập, giấy phép và quyền phân phối chưa có trong repo; cần xác minh trước khi sử dụng hoặc đưa dữ liệu lên GitHub.
 
 ## 3. Quy trình làm việc
-Dữ liệu thô → `notebooks/01_cleaning` → `02_eda` → `03_inference` → `reports/`.
 
-[ĐIỀN M3: mô tả các bước riêng của nhóm]
+Quy trình dự kiến: dữ liệu được phép sử dụng → `data/scripts/` → `data/processed/` → `notebooks/01_cleaning.ipynb` → `02_eda.ipynb` → `03_inference.ipynb` → `reports/`. Bài PDF mô tả hai mô hình logistic nhị phân (high vs mid, low vs mid), nhưng dữ liệu và mã chạy lại chưa được cung cấp trong repo.
 
 ## 4. Cài đặt và thực thi
 Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
@@ -33,7 +31,8 @@ python run.py report      # sinh báo cáo tiến độ
 Kết quả mỗi mục kiểm tra là `ĐẠT`, `LỖI` hoặc `CHƯA KIỂM TRA`.
 
 ## 5. Giới hạn của nghiên cứu
-[ĐIỀN M4: cỡ mẫu, sai lệch dữ liệu, phạm vi áp dụng]
+
+Bằng chứng hiện có chỉ là mô tả trong bài PDF. Việc phân nhóm biến làm mất thông tin; một số tổ hợp có ô trống hoặc rất ít mẫu; chưa có kiểm chứng độc lập bên ngoài. Nhãn rủi ro có thể được tạo từ chính các chỉ số dự báo, nên AUC cao có thể phản ánh quy tắc gán nhãn thay vì khả năng dự báo nguy cơ thực tế. Không suy rộng kết quả sang quần thể khác hoặc dùng để quyết định chăm sóc cá nhân nếu chưa xác minh dữ liệu và thẩm định lâm sàng.
 
 ---
 

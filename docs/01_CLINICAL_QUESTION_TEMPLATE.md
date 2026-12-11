@@ -13,43 +13,43 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Bối cảnh** (thực trạng y tế hoặc kỹ thuật và khoảng trống tri thức)
 
-[ĐIỀN M1: bối cảnh]
+Nguy cơ sức khỏe trong thai kỳ có thể liên quan đến nhiều chỉ số sinh lý của người mẹ. Bài PDF cung cấp một phân tích thứ cấp về mối liên hệ giữa các chỉ số này và nhãn rủi ro thai kỳ; thiết kế quan sát không đủ để kết luận quan hệ nhân quả. Nguồn và các trích dẫn trong bài cần được nhóm kiểm chứng.
 
 **Các bên liên quan** (ai hưởng lợi hoặc chịu tác động)
 
-[ĐIỀN M1: các bên liên quan]
+Sản phụ, nhân viên y tế và người nghiên cứu về sức khỏe bà mẹ có thể quan tâm. Kết quả chỉ mang tính học thuật, không dùng để chẩn đoán hay hướng dẫn điều trị.
 
 ## Câu hỏi
 
 **Quần thể** (đối tượng và tiêu chí chọn, loại)
 
-[ĐIỀN M1: quần thể]
+6.058 hồ sơ sản phụ được bài PDF mô tả là thu thập tại 9 cơ sở y tế ở khu vực đô thị và bán đô thị của Bangladesh. Tiêu chí tuyển chọn, thời gian thu thập và tính độc lập giữa các hồ sơ chưa được cung cấp; cần đối chiếu với bộ dữ liệu gốc.
 
 **Can thiệp hoặc phơi nhiễm** (PICO hoặc PECO; phép đo mới nếu là nghiên cứu đo lường)
 
-[ĐIỀN M1: can thiệp hoặc phơi nhiễm]
+Tám chỉ số sinh lý: tuổi, nhiệt độ cơ thể, nhịp tim, huyết áp tâm thu (SBP), huyết áp tâm trương (DBP), BMI, HbA1c và glucose máu lúc đói (FBG). Bài báo mô tả các lần đo cách nhau khoảng 30 phút; đơn vị và cách chọn một giá trị trên mỗi hồ sơ cần xác minh từ dữ liệu gốc.
 
 **So sánh** (nhóm hoặc phương pháp tham chiếu)
 
-[ĐIỀN M1: so sánh]
+Nhãn rủi ro thấp, trung bình và cao; phân tích trong bài so sánh high với mid và low với mid, dùng mid làm nhóm tham chiếu. Không có so sánh trực tiếp high với low.
 
 **Kết cục** (biến đo, đơn vị, thời điểm)
 
-[ĐIỀN M1: kết cục]
+Nhãn mức rủi ro thai kỳ (low, mid, high) trong bộ dữ liệu. Bài PDF nói nhãn có mức phù hợp khoảng 98,2% với đánh giá chuyên gia, nhưng repo chưa có nguồn để kiểm chứng thông tin này.
 
 **Câu hỏi nghiên cứu** (một câu hỏi chính)
 
-[ĐIỀN M1: câu hỏi nghiên cứu]
+Trong 6.058 hồ sơ sản phụ được mô tả, tám chỉ số sinh lý liên quan như thế nào với nhãn rủi ro thai kỳ thấp, trung bình và cao, khi so sánh riêng nhóm cao với trung bình và nhóm thấp với trung bình?
 
 ## Giả thuyết và tác động
 
 **Giả thuyết H0 và Ha** (nếu câu hỏi là ước lượng, nêu đại lượng cần ước lượng và ngưỡng chấp nhận)
 
-[ĐIỀN M2: giả thuyết h0 và ha]
+H0: trong mỗi so sánh (high vs mid; low vs mid), các nhóm của cả tám chỉ số có odds thuộc nhóm kết cục như nhau so với nhóm tham chiếu tương ứng (OR = 1). Ha: có ít nhất một nhóm chỉ số có OR khác 1. Đây là giả thuyết liên hệ, không phải nhân quả; cần xác nhận đây là kế hoạch phân tích đã định trước hay mô tả hồi cứu từ bài PDF.
 
 **Tác động kỳ vọng** (kết quả giúp cải thiện điều gì, trong giới hạn nào)
 
-[ĐIỀN M2: tác động kỳ vọng]
+Mô tả các yếu tố liên quan trong bộ dữ liệu và chỉ ra giới hạn cần kiểm chứng thêm. Không suy ra hiệu quả can thiệp hoặc khuyến nghị lâm sàng.
 
 ## Tiêu chí đạt
 

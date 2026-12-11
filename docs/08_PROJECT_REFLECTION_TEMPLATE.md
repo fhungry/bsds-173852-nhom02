@@ -21,7 +21,7 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Hướng phát triển** (dữ liệu, phân tích, ứng dụng)
 
-[ĐIỀN M4: hướng phát triển]
+Bài PDF đề xuất thử spline thay phân nhóm, hồi quy Firth để xử lý ô thưa/phân tách, mô hình đa thức ước lượng đồng thời và kiểm chứng trên dữ liệu từ cơ sở y tế khác. Đây là hướng nghiên cứu được nêu trong PDF; nhóm cần xác nhận ưu tiên thực tế.
 
 ## Tiêu chí đạt
 
