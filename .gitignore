@@ -9,3 +9,6 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 export/
+
+# Chỉ công bố dữ liệu đã loại bỏ định danh và có quyền phân phối
+!data/processed/data_final_da_lam_sach.csv

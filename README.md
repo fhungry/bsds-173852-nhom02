@@ -1,38 +1,51 @@
-# Phân tích các yếu tố sinh lý liên quan đến rủi ro thai kỳ
+# Phân tích yếu tố sinh lý liên quan đến rủi ro thai kỳ bằng hồi quy logistic
 
-**Bản nháp được tổng hợp từ bài PDF nhóm cung cấp.** Nguồn dữ liệu, quyền sử dụng, thư mục tham khảo và mã phân tích chưa được xác minh độc lập.
+Chúng tôi thực hiện dự án này nhằm phân tích mối liên hệ giữa các yếu tố sinh lý và mức độ rủi ro thai kỳ bằng hồi quy logistic. Báo cáo đầy đủ: [Final Report (PDF)](reports/final_report.pdf).
 
 > ### Mới bắt đầu? Đọc [QUICKSTART.md](QUICKSTART.md)
 > Việc theo từng mốc: [M1](docs/milestones/M1.md) · [M2](docs/milestones/M2.md) · [M3](docs/milestones/M3.md) · [M4](docs/milestones/M4.md) | [Lỗi thường gặp](docs/FAQ.md) | [Dự án ví dụ](https://github.com/fossbk-spec/bsds-project-template/tree/example)
 
 ## 1. Mục tiêu dự án
 
-Mô tả mối liên hệ giữa tám chỉ số sinh lý của sản phụ và nhãn rủi ro thai kỳ (thấp, trung bình, cao) bằng hồi quy logistic. Đây là phân tích liên hệ trên dữ liệu thứ cấp, không chứng minh quan hệ nhân quả và không phải công cụ chẩn đoán lâm sàng.
+Chúng tôi phân tích mối liên hệ giữa tám chỉ số sinh lý của sản phụ và nhãn rủi ro thai kỳ (thấp, trung bình, cao) bằng hồi quy logistic. Đây là phân tích liên hệ trên dữ liệu thứ cấp, không chứng minh quan hệ nhân quả và không phải công cụ chẩn đoán lâm sàng.
 
 ## 2. Mô tả dữ liệu
 
-Bài PDF báo cáo 6.058 hồ sơ sản phụ từ hệ thống IoT tại 9 cơ sở y tế ở khu vực đô thị/bán đô thị của Bangladesh; ba lớp có 1.999 hồ sơ rủi ro thấp, 2.043 trung bình và 2.016 cao. Tám biến được nêu là tuổi, nhiệt độ cơ thể, nhịp tim, huyết áp tâm thu, huyết áp tâm trương, BMI, HbA1c và glucose máu lúc đói. Bản dữ liệu, URL nguồn, thời gian thu thập, giấy phép và quyền phân phối chưa có trong repo; cần xác minh trước khi sử dụng hoặc đưa dữ liệu lên GitHub.
+Chúng tôi sử dụng 6.058 hồ sơ sản phụ từ hệ thống IoT tại 9 cơ sở y tế ở Bangladesh: 1.999 low, 2.043 mid và 2.016 high. Tám biến gồm tuổi, nhiệt độ, nhịp tim, huyết áp tâm thu, huyết áp tâm trương, BMI, HbA1c và đường huyết lúc đói. Dữ liệu phân tích đã loại hai cột định danh; dataset được công bố theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Nguồn dữ liệu:** Hossain, M. M., Nayan, N. M. & Kashem, M. A. (2026). BMC Medical Informatics and Decision Making, 26, 79. [DOI bài báo](https://doi.org/10.1186/s12911-026-03343-1). Dataset: Hossain, M. M. (2025), *Maternal health risk data*, Mendeley Data, V1. [DOI dataset](https://doi.org/10.17632/ckhgtgdg4f.1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 3. Quy trình làm việc
 
-Quy trình dự kiến: dữ liệu được phép sử dụng → `data/scripts/` → `data/processed/` → `notebooks/01_cleaning.ipynb` → `02_eda.ipynb` → `03_inference.ipynb` → `reports/`. Bài PDF mô tả hai mô hình logistic nhị phân (high vs mid, low vs mid), nhưng dữ liệu và mã chạy lại chưa được cung cấp trong repo.
+Chúng tôi làm sạch dữ liệu, phân tích khám phá, kiểm tra giả định Brant, Spearman, VIF và Box–Tidwell, phân nhóm các biến rồi xây dựng hai mô hình logistic nhị phân high vs mid và low vs mid. Hiệu năng được đánh giá bằng hậu kiểm và kiểm định chéo 10-fold. AUC kiểm định chéo trong báo cáo lần lượt là 0,9582 và 0,9878.
 
 ## 4. Cài đặt và thực thi
-Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
+
+R là công cụ phân tích chính. Môi trường phân tích bổ sung: **R 4.6.1 (ucrt), Windows 11 x64**. Xem [sessionInfo](reports/r_supplement/sessionInfo.txt) và [hướng dẫn tái lập](docs/R_ANALYSIS.md).
+
+Các gói chính: MASS, car, ggplot2, brant, corrplot. readxl cần khi đọc Excel; dữ liệu CSV trong kho không cần gói này. Phiên bản ggplot2 và readxl quan sát được lần lượt là 4.0.3 và 1.6.0; các gói chính còn lại chưa xác nhận phiên bản. Script cài đặt không khóa phiên bản.
+
+Từ thư mục gốc kho mã, sau khi cài R và thêm Rscript vào PATH:
 
 ```bash
-python run.py setup       # cài đặt, chạy một lần
-python run.py data        # lấy hoặc sinh dữ liệu
-python run.py analysis    # chạy notebook theo thứ tự
-python run.py check       # kiểm tra theo mốc trong project.yml; thêm M1..M4 để chọn mốc
-python run.py report      # sinh báo cáo tiến độ
+Rscript scripts/setup_r.R
+Rscript src/analysis.R
+Rscript src/analysis_supplement.R
 ```
 
-Kết quả mỗi mục kiểm tra là `ĐẠT`, `LỖI` hoặc `CHƯA KIỂM TRA`.
+Kết quả chính lưu trong `reports/r_results/`, kết quả bổ sung trong `reports/r_supplement/`. Seed chia fold là 2026. Mã gốc được lưu tại `src/analysis_original.R`. Xem [kết quả bổ sung](reports/r_supplement/README.md). Các kết quả bổ sung đã được thành viên chạy và cung cấp; chưa xác nhận chạy toàn bộ pipeline trên máy sạch.
+
+Python 3.12 trở lên chỉ phục vụ bộ kiểm tra kho mã và notebook bổ sung của mẫu, không thay thế phân tích R:
+
+```bash
+python run.py setup
+python run.py data
+python run.py check M4
+```
 
 ## 5. Giới hạn của nghiên cứu
 
-Bằng chứng hiện có chỉ là mô tả trong bài PDF. Việc phân nhóm biến làm mất thông tin; một số tổ hợp có ô trống hoặc rất ít mẫu; chưa có kiểm chứng độc lập bên ngoài. Nhãn rủi ro có thể được tạo từ chính các chỉ số dự báo, nên AUC cao có thể phản ánh quy tắc gán nhãn thay vì khả năng dự báo nguy cơ thực tế. Không suy rộng kết quả sang quần thể khác hoặc dùng để quyết định chăm sóc cá nhân nếu chưa xác minh dữ liệu và thẩm định lâm sàng.
+Việc phân nhóm biến làm mất thông tin; một số tổ hợp có ô trống hoặc rất ít mẫu; chưa có kiểm chứng độc lập bên ngoài. Nhãn rủi ro có thể được tạo từ chính các chỉ số dự báo, nên AUC cao có thể phản ánh quy tắc gán nhãn thay vì khả năng dự báo nguy cơ thực tế. Không suy rộng kết quả sang quần thể khác hoặc dùng để quyết định chăm sóc cá nhân nếu chưa xác minh dữ liệu và thẩm định lâm sàng.
 
 ---
 
@@ -56,3 +69,6 @@ Mã ghi hình và kết quả phải lấy đường dẫn từ `src/paths.py` (
 
 ## Giấy phép
 Mã nguồn của mẫu: MIT (`LICENSE`). Biểu mẫu và tài liệu: CC BY 4.0 (`LICENSE-docs`). Chi tiết: [LICENSE_NOTES.md](LICENSE_NOTES.md).
+
+## Kết quả phân tích bổ sung
+Chúng tôi bổ sung [kết quả và phương pháp](reports/r_supplement/README.md): KTC bootstrap, hiệu chuẩn, đánh giá theo tuổi, power theo kịch bản, độ nhạy ngưỡng và VIF biến giả. Chạy `Rscript src/analysis_supplement.R`. Báo cáo LaTeX gốc được giữ nguyên. Đã có bảng tổng hợp Cook’s distance từ Console; chưa có tệp Cook từng quan sát; đã lưu sessionInfo của phiên phân tích bổ sung.
