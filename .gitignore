@@ -10,5 +10,5 @@ data/raw/*
 !data/raw/.gitkeep
 export/
 
-# Dữ liệu sức khỏe: không công bố khi chưa xác minh quyền phân phối
-/data/processed/data_final_da_lam_sach.csv
+# Chỉ công bố dữ liệu đã loại bỏ định danh và có quyền phân phối
+!data/processed/data_final_da_lam_sach.csv

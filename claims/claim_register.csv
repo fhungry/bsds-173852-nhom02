@@ -10,7 +10,7 @@ C08,SBP quan trọng nhất trong cả hai mô hình,reports/final_report.pdf#pa
 C09,Cần kiểm chứng tại cơ sở khác trước ứng dụng,reports/final_report.pdf#page=8,Giới hạn kiểm chứng nội bộ,,TV1,TV2 (chờ rà soát)
 C10,AUC CV có KTC bootstrap hẹp,reports/r_supplement/01_bootstrap_ci.csv,"High 0,9524–0,9638; low 0,9848–0,9905",,TV1,TV2 (chờ rà soát)
 C11,Hiệu chuẩn nội bộ gần lý tưởng,reports/r_supplement/02_calibration_summary_fixed.csv,"Slope 0,9704; 0,9342; intercept −0,000535; 0,004056",,TV1,TV2 (chờ rà soát)
-C12,VIF biến giả không phát hiện đa cộng tuyến đáng kể,reports/r_supplement/06_dummy_vif_high.csv; reports/r_supplement/06_dummy_vif_low.csv,"Max 1,8720; 1,8033",,TV1,TV2 (chờ rà soát)
+C12,VIF biến giả không phát hiện đa cộng tuyến đáng kể,reports/r_supplement/06_dummy_vif_combined.csv,"Max 1,8720; 1,8033",,TV1,TV2 (chờ rà soát)
 C13,Recall khác nhau theo nhóm tuổi đủ mẫu,reports/r_supplement/03_fairness_age.csv,"Low 96,03% và 58,33%; mô tả",,TV1,TV2 (chờ rà soát)
 C14,AUC low nhạy với ngưỡng SBP khảo sát,reports/r_supplement/05_threshold_sensitivity.csv,"0,9878 xuống 0,9620 khi SBP 145",,TV1,TV2 (chờ rà soát)
 C15,Không có quan sát có Cook’s distance vượt 1; vẫn có quan sát vượt ngưỡng sàng lọc 4/n,reports/r_supplement/07_cook_summary.csv,"Max high 0,02172307; low 0,07107965; 203 và 183 vượt 4/n; tổng hợp Console",,TV1,TV2 (chờ rà soát)
