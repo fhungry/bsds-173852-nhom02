@@ -1,7 +1,10 @@
-datasets: []
-# Ví dụ một mục:
-# - file: data/processed/ten_tep.csv
-#   source: "nơi lấy"
-#   license: "CC BY 4.0"
-#   redistributable: false
-#   synthetic: false
+datasets:
+  - file: data/processed/data_final_da_lam_sach.csv
+    source: "Hossain, M. M. (2025), Maternal health risk data, Mendeley Data V1; tệp Excel do nhóm cung cấp"
+    source_url: "https://doi.org/10.17632/ckhgtgdg4f.1"
+    article_doi: "10.1186/s12911-026-03343-1"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    redistributable: true
+    synthetic: false
+    modifications: "Loại hai cột định danh, chuẩn hóa tên cột và nhãn, chuyển Excel sang CSV; giữ nguyên số dòng."

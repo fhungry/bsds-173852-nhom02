@@ -1,1 +1,10 @@
 file,column,description,type,unit,valid_range
+data/processed/data_final_da_lam_sach.csv,Age,Tuổi,numeric,năm,15–48
+data/processed/data_final_da_lam_sach.csv,Temperature,Nhiệt độ cơ thể,numeric,°F,95–104
+data/processed/data_final_da_lam_sach.csv,HR,Nhịp tim,numeric,bpm,45–150
+data/processed/data_final_da_lam_sach.csv,SBP,Huyết áp tâm thu,numeric,mmHg,90–169
+data/processed/data_final_da_lam_sach.csv,DBP,Huyết áp tâm trương,numeric,mmHg,57–142
+data/processed/data_final_da_lam_sach.csv,BMI,BMI,numeric,kg/m²,14.9–27.9
+data/processed/data_final_da_lam_sach.csv,HbA1c,HbA1c,numeric,mmol/mol,30–50
+data/processed/data_final_da_lam_sach.csv,FBG,Đường huyết lúc đói,numeric,mmol/L,3.5–8.9
+data/processed/data_final_da_lam_sach.csv,Status,Mức rủi ro,categorical,,low; mid; high

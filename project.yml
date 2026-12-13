@@ -1,11 +1,13 @@
-# Thông tin dự án. Không ghi họ tên, mã số sinh viên hay email ở đây.
-title: "Phân tích các yếu tố sinh lý liên quan đến rủi ro thai kỳ bằng hồi quy logistic"
-milestone: M1            # mốc đang làm: M1, M2, M3, M4
-members:                 # mỗi thành viên một mục; thêm hoặc xoá cho đúng sĩ số
-  - id: TV1
-    github: ""
-  - id: TV2
-    github: ""
-chapters: []             # chương giáo trình liên quan, ví dụ [3]
-data_type: ""            # synthetic | open | restricted
-sharing: private         # private | public
+# Thông tin dự án; dùng mã thành viên thay cho thông tin cá nhân.
+title: Phân tích yếu tố sinh lý liên quan đến rủi ro thai kỳ bằng hồi quy logistic
+milestone: M4
+members:
+- id: TV1
+  github: ''
+- id: TV2
+  github: ''
+chapters: []
+data_type: open
+sharing: private
+tools:
+- R

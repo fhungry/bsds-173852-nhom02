@@ -7,57 +7,33 @@
 | Chuẩn đầu ra | CLO2 |
 | Hạn | M2 (tuần 8) |
 
-Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
 
 ## Danh mục và nguồn gốc
-
-**Danh mục dữ liệu** (tệp, định dạng, dung lượng, số bản ghi, số biến)
-
-Bài PDF mô tả 6.058 hồ sơ, tám chỉ số sinh lý và một nhãn ba mức rủi ro. Repo hiện chưa có tệp dữ liệu, kích thước tệp, tên cột gốc hoặc bản kê chính thức; các thông tin này phải lấy từ nguồn dữ liệu thật trước khi phân tích.
-
-**Nguồn gốc** (nơi thu thập, thời gian, cách lấy)
-
-Bài PDF nêu dữ liệu thứ cấp từ hệ thống IoT tại 9 cơ sở chăm sóc sức khỏe đô thị/bán đô thị ở Bangladesh, các phép đo cách nhau khoảng 30 phút. Không nêu rõ thời gian thu thập, liên kết tải, đơn vị thu thập hay quy trình lấy mẫu. Đối chiếu với nguồn gốc được trích là tài liệu [8] trong PDF.
-
-**Giấy phép và quyền phân phối lại** (giấy phép, DUA; khai cả trong data/manifest.yml)
-
-[ĐIỀN M2: kiểm tra trang nguồn và điều khoản sử dụng; PDF không nêu giấy phép hay quyền phân phối lại]
-
-**Tình trạng ẩn danh** (đã loại định danh nào, ai xác nhận)
-
-Bài PDF nói hai cột định danh Patient ID và Name đã bị loại bỏ. Việc bỏ hai cột này không đủ chứng minh dữ liệu đã ẩn danh; chưa có xác nhận về các biến gián tiếp nhận diện, người thực hiện, chấp thuận đạo đức hay quyền truy cập. Không đưa dữ liệu gốc lên GitHub trước khi xác minh.
-
+Dữ liệu thứ cấp thu qua IoT tại 9 cơ sở y tế Bangladesh. Nguồn [bài công bố](https://doi.org/10.1186/s12911-026-03343-1), [Mendeley Data](https://doi.org/10.17632/ckhgtgdg4f.1). Giấy phép dataset theo manifest: CC BY 4.0. Chúng tôi loại Patient ID và Name, không công bố tệp có định danh.
 ## FAIR
-
-**Findable** (định danh, DOI, mô tả)
-
-Bài PDF dẫn tài liệu nguồn [8], nhưng không có DOI, URL dữ liệu hay định danh bộ dữ liệu. Cần xác minh thông tin đó và bổ sung tại đây.
-
-**Accessible** (cách truy cập, điều kiện)
-
-[ĐIỀN M2: ghi URL và điều kiện truy cập sau khi kiểm tra giấy phép/DUA; hiện chưa có dữ liệu hoặc URL trong repo]
-
-**Interoperable** (định dạng mở, đơn vị, từ điển biến)
-
-Các biến được mô tả gồm tuổi, nhiệt độ, HR, SBP, DBP, BMI, HbA1c, FBG và nhãn Status. Bảng đơn vị trong PDF có vẻ lệch hàng; phải đối chiếu tên cột, đơn vị, mã hóa và khoảng hợp lệ với tệp gốc trước khi lập từ điển dữ liệu.
-
-**Reusable** (siêu dữ liệu, điều kiện tái sử dụng)
-
-[ĐIỀN M2: chưa đủ thông tin về giấy phép, siêu dữ liệu, quy trình thu thập và điều kiện tái sử dụng]
-
+- Findable: DOI như trên; metadata trong `data/manifest.yml`.
+- Accessible: CSV trong `data/processed/`; nguồn gốc có liên kết DOI.
+- Interoperable: CSV UTF-8, từ điển `data/data_dictionary.csv`; FBG ghi mmol/L theo báo cáo, không chuyển đổi giá trị.
+- Reusable: ghi công nguồn và mô tả thay đổi trong manifest.
 ## Chất lượng
+6.058 dòng, 8 biến giải thích và Status; low 1.999, mid 2.043, high 2.016. Không có ô thiếu trong CSV. Hai cột định danh bị loại, không xóa dòng trong bước này. Khoảng giá trị theo Bảng I; phân phối theo Hình 1. Cơ chế thiếu trước khi nhận dữ liệu và sai số thiết bị chưa xác định. Các ô thưa sau phân nhóm được đánh dấu khi diễn giải OR. Chưa xác nhận ẩn danh hoàn toàn.
 
-**Dữ liệu thiếu** (tỷ lệ theo biến, cơ chế MCAR, MAR, MNAR và căn cứ)
+## Kiểm toán trực tiếp tệp CSV trong kho
+Tệp `data/processed/data_final_da_lam_sach.csv`: 233.029 byte, CSV UTF-8, N=6.058, p=9 (8 biến giải thích và 1 kết cục). Tệp Excel có định danh không được đưa vào kho. Thư mục raw chưa chứa dữ liệu thô; DOI nguồn cho phép truy cập bản công bố, không đồng nghĩa có pipeline tải tự động.
 
-Bài PDF nói không xóa dòng nào trong bước tiền xử lý, nhưng không báo cáo tỷ lệ thiếu theo biến hoặc cơ chế MCAR/MAR/MNAR. Cần tính trên tệp gốc; không được diễn giải “không xóa dòng” thành “không có dữ liệu thiếu”.
+| Cột | Khoảng quan sát | NA | Tỷ lệ NA | Số giá trị ngoài hàng rào IQR 1,5 lần |
+|---|---|---:|---:|---:|
+| Age | 15–48 | 0 | 0% | 79 |
+| Temperature | 95–104 | 0 | 0% | 1720 |
+| HR | 45–150 | 0 | 0% | 733 |
+| SBP | 90–169 | 0 | 0% | 0 |
+| DBP | 57–142 | 0 | 0% | 137 |
+| BMI | 14.9–27.9 | 0 | 0% | 0 |
+| HbA1c | 30–50 | 0 | 0% | 0 |
+| FBG | 3.5–8.9 | 0 | 0% | 27 |
+| Status | low, mid, high | 0 | 0% | Không áp dụng |
 
-**Ngoại lai và lỗi thiết bị** (cách phát hiện và quyết định xử lý)
-
-Bài PDF mô tả khoảng giá trị của các biến nhưng không nêu cách kiểm tra ngoại lai hoặc lỗi cảm biến. Cần đối chiếu phạm vi hợp lệ với tài liệu thiết bị/nguồn và ghi quyết định xử lý.
-
-**Nhật ký làm sạch** (mỗi quy tắc, số bản ghi bị ảnh hưởng)
-
-Bài PDF nói đã bỏ Patient ID và Name, không xóa dòng; mã làm sạch và nhật ký số dòng bị ảnh hưởng chưa có trong repo. Cần tái lập bằng script và ghi kết quả thực tế.
+Kiểm toán bổ sung trên CSV cho thấy một dòng trùng hoàn toàn với dòng khác sau khi bỏ định danh. Chúng tôi giữ nguyên để không thay đổi mẫu báo cáo; không thể kết luận đó là cùng một người. Hàng rào IQR chỉ là dấu hiệu khảo sát, không phải bằng chứng lỗi thiết bị; nhiệt độ có nhiều giá trị tập trung tại 98,6°F nên IQR hẹp. Không loại thêm hồ sơ. Không thể phân loại MCAR/MAR/MNAR cho quá trình thu thập gốc từ CSV không thiếu. Không có biến cơ sở y tế hoặc thông tin thời điểm để kiểm tra phụ thuộc cụm. Từ điển dùng Temperature và FBG; mã R đổi tương ứng thành Temp và Glu, Status chuyển thành nhãn có hậu tố risk. FAIR: có DOI và định dạng mở; khả năng tái sử dụng còn phụ thuộc xác nhận quyền truy cập, metadata và tái lập.
 
 ## Tiêu chí đạt
 

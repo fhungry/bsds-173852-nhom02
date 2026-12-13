@@ -1,11 +1,10 @@
 # Khai báo sử dụng AI
+Chúng tôi sử dụng AI để hỗ trợ phần viết và tìm kiếm tài liệu, bao gồm hỗ trợ soạn thảo, tổ chức tài liệu và chỉnh sửa kho dự án. Chúng tôi chịu trách nhiệm về nội dung học thuật, số liệu và trích dẫn.
 
-> Ví dụ đã điền: [AI_USAGE_DECLARATION.md](https://github.com/fossbk-spec/bsds-project-template/blob/example/docs/AI_USAGE_DECLARATION.md)
+| Công cụ | Mục đích | Cách kiểm chứng |
+|---|---|---|
+| GitHub Copilot | Hỗ trợ viết tài liệu | Đối chiếu báo cáo |
+| Claude | Hỗ trợ viết, tìm kiếm tài liệu, tìm hiểu phương pháp thống kê, gợi ý quy trình và mã R | Thành viên xác nhận đã kiểm chứng đầu ra |
+| ChatGPT | Hỗ trợ viết, tìm kiếm tài liệu và tổ chức kho dự án | Đối chiếu báo cáo, mã R và nguồn công bố |
 
-Nếu không dùng, thay toàn bộ bảng bằng câu: "Không sử dụng công cụ AI tạo sinh khi thực hiện bài nộp này."
-
-| Công cụ và phiên bản | Ngày | Mục đích | Phần bị ảnh hưởng | Cách kiểm chứng | Sai sót đã phát hiện |
-|---|---|---|---|---|---|
-| GitHub Copilot (Auto; phiên bản mô hình không được ghi nhận) | 2026-12-11 | Tóm tắt PDF được cung cấp và soạn nháp nội dung dự án | README, biểu mẫu 01/02/05/06/07, báo cáo cuối, báo cáo tiến độ và nhật ký AI | Đối chiếu nội dung với PDF; nhóm cần kiểm tra lại số liệu, nguồn dữ liệu, tài liệu tham khảo và chạy lại phân tích | Chưa xác minh dữ liệu gốc, quyền sử dụng, tài liệu tham khảo hoặc kết quả bằng mã |
-
-Chúng tôi chịu trách nhiệm hoàn toàn về bài nộp. Không đưa dữ liệu nhận diện được hoặc dữ liệu hạn chế truy cập vào công cụ AI.
+Năm bản lưu hội thoại Claude được lưu trong `prompts/` và lập danh mục tại [PROMPT_LOG.md](../prompts/PROMPT_LOG.md). Thành viên phụ trách xác nhận 5 bản lưu đã cung cấp là toàn bộ lịch sử hội thoại cần lưu và đã kiểm chứng các đầu ra AI được sử dụng. Các phương án thử nghiệm trong hội thoại không mặc nhiên là kết quả cuối cùng. Chưa có thông tin cụ thể về sai sót AI được phát hiện.

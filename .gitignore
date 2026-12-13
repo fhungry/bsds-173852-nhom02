@@ -9,3 +9,6 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 export/
+
+# Dữ liệu sức khỏe: không công bố khi chưa xác minh quyền phân phối
+/data/processed/data_final_da_lam_sach.csv
